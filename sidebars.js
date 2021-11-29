@@ -174,11 +174,12 @@ module.exports = {
         "type": "category",
         "label": " Appendix: Available plugins",
         "items": [
-          "developer/available-plugins/openid-connect",
-          "developer/available-plugins/dummy-credit-card",
-          "developer/available-plugins/user-emails",
           "developer/available-plugins/admin-emails",
-          "developer/available-plugins/stripe"
+          "developer/available-plugins/adyen",
+          "developer/available-plugins/dummy-credit-card",
+          "developer/available-plugins/openid-connect",
+          "developer/available-plugins/stripe",
+          "developer/available-plugins/user-emails",
         ]
       }
     ],
