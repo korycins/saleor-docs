@@ -86,6 +86,11 @@ Update a channel.
   }
 />
 
+Triggers the following webhook events:
+
+- CHANNEL_UPDATED (async): A channel was updated.
+- CHANNEL_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
+
 ```graphql
 channelUpdate(
   id: ID!
@@ -122,5 +127,10 @@ channelUpdate(
     "Requires one of the following permissions when updating only orderSettings field"
   }
 />
+
+> Triggers the following webhook events:
+>
+> - CHANNEL_UPDATED (async): A channel was updated.
+> - CHANNEL_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
 
 import Permissions from "@site/components/Permissions";

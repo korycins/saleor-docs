@@ -1,0 +1,111 @@
+---
+id: attribute-bulk-create-value-input
+title: AttributeBulkCreateValueInput
+hide_table_of_contents: false
+---
+
+export const Bullet = () => (
+  <>
+    <span
+      style={{
+        fontWeight: "normal",
+        fontSize: ".5em",
+        color: "var(--ifm-color-secondary-darkest)",
+      }}
+    >
+      &nbsp;●&nbsp;
+    </span>
+  </>
+);
+
+export const SpecifiedBy = (props) => (
+  <>
+    Specification
+    <a
+      className="link"
+      style={{ fontSize: "1.5em", paddingLeft: "4px" }}
+      target="\_blank"
+      href={props.url}
+      title={"Specified by " + props.url}
+    >
+      ⎘
+    </a>
+  </>
+);
+
+export const Badge = (props) => (
+  <>
+    <span className={props.class}>{props.text}</span>
+  </>
+);
+
+import { useState } from "react";
+
+export const Details = ({
+  dataOpen,
+  dataClose,
+  children,
+  startOpen = false,
+}) => {
+  const [open, setOpen] = useState(startOpen);
+  return (
+    <details
+      {...(open ? { open: true } : {})}
+      className="details"
+      style={{
+        border: "none",
+        boxShadow: "none",
+        background: "var(--ifm-background-color)",
+      }}
+    >
+      <summary
+        onClick={(e) => {
+          e.preventDefault();
+          setOpen((open) => !open);
+        }}
+        style={{ listStyle: "none" }}
+      >
+        {open ? dataOpen : dataClose}
+      </summary>
+      {open && children}
+    </details>
+  );
+};
+
+No description
+
+```graphql
+input AttributeBulkCreateValueInput {
+  name: String!
+  value: String
+  externalReference: String
+  fileUrl: String
+  contentType: String
+}
+```
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>AttributeBulkCreateValueInput.<b>name</b></code>](#)<Bullet />[`String!`](../../../api-reference/miscellaneous/scalars/string) <Badge class="badge badge--secondary" text="non-null"/> <Badge class="badge badge--secondary" text="scalar"/>
+
+> Name of a value displayed in the interface.
+
+#### [<code style={{ fontWeight: 'normal' }}>AttributeBulkCreateValueInput.<b>value</b></code>](#)<Bullet />[`String`](../../../api-reference/miscellaneous/scalars/string) <Badge class="badge badge--secondary" text="scalar"/>
+
+> Represent value of the attribute value (e.g. color values for swatch attributes).
+
+#### [<code style={{ fontWeight: 'normal' }}>AttributeBulkCreateValueInput.<b>externalReference</b></code>](#)<Bullet />[`String`](../../../api-reference/miscellaneous/scalars/string) <Badge class="badge badge--secondary" text="scalar"/>
+
+> External ID of this attribute value.
+
+#### [<code style={{ fontWeight: 'normal' }}>AttributeBulkCreateValueInput.<b>fileUrl</b></code>](#)<Bullet />[`String`](../../../api-reference/miscellaneous/scalars/string) <Badge class="badge badge--secondary" text="scalar"/>
+
+> URL of the file attribute. Every time, a new value is created.
+
+#### [<code style={{ fontWeight: 'normal' }}>AttributeBulkCreateValueInput.<b>contentType</b></code>](#)<Bullet />[`String`](../../../api-reference/miscellaneous/scalars/string) <Badge class="badge badge--secondary" text="scalar"/>
+
+> File content type.
+
+### Member of
+
+[`AttributeBulkCreateInput`](../../../api-reference/attributes/inputs/attribute-bulk-create-input) <Badge class="badge badge--secondary" text="input"/>

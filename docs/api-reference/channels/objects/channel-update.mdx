@@ -86,6 +86,11 @@ Update a channel.
   }
 />
 
+Triggers the following webhook events:
+
+- CHANNEL_UPDATED (async): A channel was updated.
+- CHANNEL_METADATA_UPDATED (async): Optionally triggered when public or private metadata is updated.
+
 ```graphql
 type ChannelUpdate {
   channelErrors: [ChannelError!]! @deprecated
